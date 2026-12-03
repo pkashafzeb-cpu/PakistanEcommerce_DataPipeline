@@ -1,40 +1,53 @@
-# Pakistan E-Commerce Data Analysis and Order Status Prediction
+# Pakistan E-Commerce Data Analytics & Business Intelligence Platform
+
+An end-to-end data analytics and machine learning project exploring Pakistan's historical e-commerce transactions using Python, SQL, Machine Learning and Power BI.
 
 ## 1. Project Overview
 
-This project explores Pakistan's Largest E-Commerce Dataset through data inspection, cleaning, exploratory data analysis, visualization, SQL analysis, and machine learning.
+This project analyzes Pakistan's Largest E-Commerce Dataset to investigate historical order activity, customer transactions, cancellations, product categories and recorded sales values.
 
-The project is divided into two parts:
+The project combines data engineering, exploratory data analysis, business analytics, machine learning and interactive business intelligence reporting.
 
-- **Part A – Data Analysis:** Inspecting, cleaning, analyzing, and visualizing the dataset using Python, Pandas, NumPy, Matplotlib, Seaborn, and SQLite.
-- **Part B – Tabular Machine Learning:** Building and evaluating classification models to predict whether an e-commerce transaction will be completed or canceled using Scikit-learn.
+### Project Components
 
-The overall objective is to develop a reproducible data pipeline and explore the application of machine learning to historical e-commerce transactions.
+- **Data Inspection & Cleaning:** Understanding the dataset, handling missing values, correcting data types and validating records.
+- **Exploratory Data Analysis:** Identifying patterns and distributions using Python.
+- **Business Analytics:** Investigating order performance, cancellations, payment methods, sales trends, product categories and financial data quality.
+- **SQL Analysis:** Querying the cleaned dataset using SQLite.
+- **Machine Learning:** Training and evaluating classification models for complete versus canceled order status.
+- **Power BI:** Developing an interactive dashboard for business performance analysis.
 
 ## 2. Dataset
 
 **Dataset:** Pakistan's Largest E-Commerce Dataset
 
-The original dataset contains:
-- 1,048,575 rows
-- 26 columns
+**Source:** [Kaggle – Pakistan's Largest E-Commerce Dataset](https://www.kaggle.com/datasets/zusmani/pakistans-largest-ecommerce-dataset/code)
 
-After removing completely empty rows and columns, the dataset contains:
-- 584,524 records
-- 21 columns
+| Dataset Information | Value |
+|---|---:|
+| Original rows | 1,048,575 |
+| Original columns | 26 |
+| Cleaned records | 584,524 |
+| Cleaned columns | 21 |
+| Unique orders | 408,782 |
+| Dataset period | July 2016 – August 2018 |
 
-The original dataset is kept unchanged.
+The original dataset is retained separately from the cleaned dataset.
 
-For Part B, transactions with `complete` and `canceled` statuses were selected, resulting in 434,934 records.
+For binary classification, records with `complete` and `canceled` statuses were selected, resulting in 434,934 records.
+
+**Dataset limitation:** This is historical data and should not be interpreted as representing current Pakistani e-commerce market conditions.
 
 ## 3. Project Structure
 
 ```text
 Pakistan_Ecommerceproj/
 │
-├── Pakistan Largest Ecommerce Dataset.csv
-│
 ├── docs/
+│   ├── schema.md
+│   ├── data_cleaning.md
+│   ├── analysisbusiness.md
+│   └── machine_learning.md
 │
 ├── models/
 │   └── decision_tree_pipeline.joblib
@@ -43,6 +56,7 @@ Pakistan_Ecommerceproj/
 │   ├── 01inspection.ipynb
 │   ├── 02cleaning.ipynb
 │   ├── 03dataanalysis.ipynb
+│   ├── 05_business_analytics.ipynb
 │   └── Part B04_ml_pipeline.ipynb
 │
 ├── outputs/
@@ -50,62 +64,121 @@ Pakistan_Ecommerceproj/
 │   │   └── pakistan_ecommerce_cleaned.csv
 │   └── missing_values_report.csv
 │
+├── power_bi/
+│   └── PakistanEcommerce_BusinessIntelligence_Dashboard.pbix
+│
+├── Pakistan Largest Ecommerce Dataset.csv
 ├── .gitignore
 ├── requirements.txt
 └── README.md
 ```
 
-**Note:** The original dataset and processed CSV are excluded from Git because of their size and data redistribution considerations. They must be available locally to run the notebooks.
+**Note:** The original and processed datasets are excluded from Git. Users must obtain the original dataset from its source and regenerate the cleaned dataset by running the cleaning notebook.
 
 ## 4. Technologies Used
 
-- Python
-- Pandas
-- NumPy
-- Matplotlib
-- Seaborn
-- Scikit-learn
-- SQLite
-- Jupyter Notebook
-- Joblib
+| Technology | Purpose |
+|---|---|
+| Python | Data processing and analysis |
+| Pandas & NumPy | Data manipulation |
+| Matplotlib & Seaborn | Data visualization |
+| SQLite | Database queries |
+| Scikit-learn | Machine learning |
+| Joblib | Model persistence |
+| Jupyter Notebook | Interactive analysis |
+| Power BI | Interactive business intelligence |
+| DAX | Measures and calculations |
+| Power Query | Data transformation |
 
-## 5. Part A – Data Inspection and Cleaning
+## 5. Data Inspection and Cleaning
 
-The following cleaning operations were performed:
+The initial inspection identified:
+
+- 464,051 completely empty rows.
+- Five entirely empty columns.
+- Missing values and literal missing-value markers.
+- Incorrect or unsuitable data types.
+- Identifier columns requiring text treatment.
+- Potential data-quality issues.
+
+### Cleaning operations
 
 1. Removed completely empty rows and columns.
-2. Standardized missing-value markers such as `\N`, `NULL`, and empty strings.
-3. Converted date columns into datetime format.
-4. Converted integer-like columns into appropriate nullable integer types.
-5. Checked duplicate records.
-6. Inspected missing values and unusual numerical values.
-7. Preserved questionable values when their meaning could not be verified.
+2. Reviewed missing values and missing-value markers.
+3. Corrected data types.
+4. Converted date-related fields.
+5. Validated duplicate records.
+6. Preserved questionable values where their meaning could not be established.
 
-The cleaned dataset was saved separately at:
+The cleaned dataset was saved at:
 
 `outputs/processed/pakistan_ecommerce_cleaned.csv`
 
 ## 6. Exploratory Data Analysis
 
-The analysis includes:
+The exploratory analysis investigates:
 
 - Numerical summary statistics.
-- Categorical frequency analysis.
+- Categorical distributions.
 - Product category distribution.
 - Order status distribution.
 - Product price distribution.
 
-### Visualizations
+Visualizations include:
 
-Three visualizations were created:
+- Top 10 Product Categories.
+- Top 10 Order Statuses.
+- Cumulative Distribution of Product Prices.
 
-1. Top 10 Product Categories.
-2. Top 10 Order Statuses.
-3. Cumulative Distribution of Product Prices.
+## 7. Business Analytics
 
-## 7. SQL Analysis
+The `05_business_analytics.ipynb` notebook performs deeper business-oriented analysis using the cleaned item-level dataset.
 
-SQLite was used to perform queries on the cleaned dataset.
+### Analysis dimensions
+
+- Order status and cancellations.
+- Payment methods.
+- Monthly order trends.
+- Product categories.
+- Completed-order values.
+- Average order value.
+- Discounts.
+- Financial data-quality validation.
+
+### Key findings
+
+- Approximately 408,782 unique orders were identified.
+- Completed orders: 169,502.
+- Canceled orders: 148,656.
+- Cancellation rate: approximately 36.37%.
+- November 2017 recorded 57,244 orders.
+- Completed-order recorded value: approximately 946.87 million.
+
+### Product category findings
+
+The highest estimated gross item values for completed orders included:
+
+| Category | Approximate Gross Item Value |
+|---|---:|
+| Mobiles & Tablets | 516 million |
+| Appliances | 185 million |
+| Entertainment | 176 million |
+| Women's Fashion | 42 million |
+| Computing | 36.8 million |
+
+Gross item value is calculated using `price × qty_ordered`.
+
+These values are not verified net revenue.
+
+### Financial data-quality investigation
+
+The analysis identified inconsistencies between item-level values, order-level totals and discount fields.
+
+Consequently, the project does not claim to calculate verified net revenue or profit.
+
+## 8. SQL Analysis
+
+SQLite was used to query the cleaned dataset.
 
 The analysis includes:
 
@@ -115,71 +188,27 @@ The analysis includes:
 - Monthly recorded transaction totals.
 - Top ten products by ordered quantity.
 
-## 8. Part B – End-to-End Tabular Machine Learning
+## 9. Machine Learning – Order Status Classification
 
-### 8.1 Prediction Task
+### 9.1 Prediction Objective
 
-The objective is to predict whether an e-commerce transaction will be completed or canceled.
+The machine-learning component investigates whether a transaction can be classified as completed or canceled.
 
-- **Problem type:** Binary Classification
-- **Target variable:** `status`
-- **Classes:** `complete` and `canceled`
-- **Filtered records:** 434,934
-- **Unique orders:** 318,158
+- Problem type: Binary Classification.
+- Target variable: `status`.
+- Classes: `complete` and `canceled`.
+- Records: 434,934.
 
-### 8.2 Target Distribution
+### 9.2 Train-Test Split
 
-| Order Status | Records | Percentage |
-|---|---:|---:|
-| Complete | 233,685 | 53.73% |
-| Canceled | 201,249 | 46.27% |
-| **Total** | **434,934** | **100%** |
-
-### 8.3 Data Preparation and Leakage Prevention
-
-The following columns were excluded from model training:
-
-- `BI Status`: Directly reveals information about the target.
-- `increment_id`: Used for grouping during data splitting, not as a predictor.
-- `item_id`: Identifier rather than a useful predictive feature.
-- `Working Date`: Duplicates `created_at`.
-- `MV`: Meaning unclear and highly redundant with transaction totals.
-- `sales_commission_code`: Contains approximately 81.89% missing values.
-- Redundant date columns: `Year`, `Month`, `M-Y`, and `FY`.
-
-Date-based features were extracted from order and customer registration dates.
-
-### 8.4 Train-Test Split
-
-A GroupShuffleSplit with an 80:20 ratio was used.
-
-Records belonging to the same order were kept in the same split to prevent order-level overlap.
+A grouped 80:20 train-test split was used with `increment_id` to prevent records belonging to the same order from appearing in both datasets.
 
 | Dataset | Records |
 |---|---:|
 | Training | 347,439 |
 | Testing | 87,495 |
 
-The training and testing class proportions were nearly identical.
-
-### 8.5 Feature Preprocessing
-
-Scikit-learn `Pipeline` and `ColumnTransformer` were used to build a reproducible preprocessing workflow.
-
-**Numerical features:**
-- Median imputation.
-- Standard scaling.
-
-**Categorical features:**
-- Most-frequent imputation.
-- One-hot encoding.
-- Unknown categories handled using `handle_unknown="ignore"`.
-
-Preprocessing was fitted on training data only to prevent data leakage.
-
-### 8.6 Models Evaluated
-
-Three classification models were trained:
+### 9.3 Algorithms Evaluated
 
 1. Logistic Regression
 2. Decision Tree
@@ -187,7 +216,7 @@ Three classification models were trained:
 
 Three-fold StratifiedGroupKFold cross-validation was used for model comparison.
 
-### 8.7 Cross-Validation Results
+### 9.4 Cross-Validation Results
 
 | Model | Accuracy | Precision | Recall | F1-score | ROC-AUC |
 |---|---:|---:|---:|---:|---:|
@@ -195,13 +224,9 @@ Three-fold StratifiedGroupKFold cross-validation was used for model comparison.
 | Decision Tree | 0.8039 | 0.7791 | 0.8050 | 0.7916 | 0.8939 |
 | Random Forest | 0.7810 | 0.7465 | 0.7979 | 0.7713 | 0.8633 |
 
-The Decision Tree was selected because it achieved the highest cross-validation accuracy, F1-score, and ROC-AUC.
+The Decision Tree was selected based on its cross-validation performance.
 
-*Note: Precision, recall, and F1-score in this comparison use `canceled` as the positive class.*
-
-### 8.8 Final Test Results
-
-The selected Decision Tree model was evaluated on the untouched test set.
+### 9.5 Final Test Results
 
 | Metric | Result |
 |---|---:|
@@ -210,134 +235,130 @@ The selected Decision Tree model was evaluated on the untouched test set.
 | Canceled F1-score | 79% |
 | Complete F1-score | 82% |
 
-**Confusion Matrix**
+### 9.6 Model Saving
 
-| Actual / Predicted | Canceled | Complete |
-|---|---:|---:|
-| Canceled | 31,877 | 8,573 |
-| Complete | 8,675 | 38,370 |
-
-The model correctly classified 70,247 records and incorrectly classified 17,248 records.
-
-### 8.9 Error Analysis
-
-The model's overall test error rate was 19.71%.
-
-The payment method analysis showed relatively high error rates for:
-- Jazzwallet: 38.57%
-- Internet Banking: 36.36%
-- Jazzvoucher: 34.89%
-
-The product category analysis showed relatively high error rates for:
-- Computing: 28.32%
-- Superstore: 27.84%
-- Appliances: 27.66%
-
-These findings indicate that prediction errors vary across payment methods and product categories. Small subgroup sizes and differences in category distributions should be considered before drawing conclusions.
-
-### 8.10 Model Saving and Inference
-
-The trained Decision Tree pipeline was saved using Joblib:
+The selected Decision Tree pipeline was saved using Joblib:
 
 `models/decision_tree_pipeline.joblib`
 
-The saved pipeline was successfully loaded and used to generate predictions on five held-out test records.
+A prediction script was also developed to load the saved pipeline and generate predictions.
 
-This verified that the saved model could be reused for inference.
+**Important limitation:** This is an experimental classification model based on historical transactions. Its predictions should not be treated as guaranteed future outcomes.
 
-## 9. Data Quality Summary
+## 10. Interactive Power BI Dashboard
 
-The following summary applies to the cleaned Part A dataset containing 584,524 records.
+An interactive Power BI report was developed to present the business findings in a visual and accessible format.
 
-| Metric | Result |
-|---|---:|
-| Total records | 584,524 |
-| Total columns | 21 |
-| Missing values | 484,255 |
-| Duplicate rows | 0 |
-| Data completeness | 96.05% |
-| Row uniqueness | 100% |
+<text weight="semibold">Dashboard Page 1 – Business Overview</text>
 
-The highest missing-value percentage occurs in `sales_commission_code` (81.46%).
+- Total Orders.
+- Completed Orders.
+- Canceled Orders.
+- Completed Order Value.
+- Average Order Value.
+- Cancellation Rate.
+- Monthly Order Trend.
+- Order Status Distribution.
+- Orders by Payment Method.
+- Item Value by Product Category.
+- Completed Orders by Product Category.
 
-## 10. Assumptions and Limitations
+<text weight="semibold">Dashboard Page 2 – Order & Cancellation Analysis</text>
 
-### Part A
+- Order Status Breakdown.
+- Monthly Canceled Orders Trend.
+- Canceled Orders by Payment Method.
+- Cancellation Rate by Payment Method.
+- Interactive order-status, date and payment filters.
 
-1. Missing values were retained when their correct replacements could not be established.
-2. Missing commission codes do not necessarily indicate invalid transactions.
-3. Zero prices may represent free items, promotions, or data inconsistencies.
-4. Negative grand totals and discount amounts were preserved because their meaning could not be verified.
-5. Extreme numerical values were retained rather than removed without sufficient evidence.
-6. Multiple item records may belong to the same order.
-7. Monthly `grand_total` represents recorded transaction values across all order statuses, not verified revenue.
-8. The analysis is limited by missing values and the absence of detailed business definitions for some columns.
+<text weight="semibold">Dashboard Page 3 – Sales & Category Analysis</text>
 
-### Part B
+- Completed Item Value by Product Category.
+- Monthly Completed Order Value Trend.
+- Quantity Sold by Product Category.
+- Top 10 Product Categories by Item Value.
+- Interactive date, category and payment filters.
 
-1. The model achieved 80.29% test accuracy, meaning some transactions are still incorrectly classified.
-2. Performance may change with newer transaction patterns.
-3. Some payment methods and product categories have limited records.
-4. Evaluation is item-level rather than unique-order-level.
-5. Payment method, price, quantity, discount, grand total, and customer information are assumed to be available before the final order status is determined.
-6. Historical relationships between transaction features and order status may change over time.
+### Dashboard Features
 
-## 11. Intended Use
+- KPI cards.
+- Interactive slicers.
+- Date-based filtering.
+- Product category analysis.
+- Payment-method comparisons.
+- DAX measures.
+- Power Query transformations.
+- Order-level and item-level data modeling.
 
-The machine learning model is intended as an experimental decision-support tool for identifying transactions that may be canceled or completed.
+**Dashboard file:**
 
-It should not automatically cancel orders or make final business decisions without further validation.
+`power_bi/PakistanEcommerce_BusinessIntelligence_Dashboard.pbix`
+
+Monetary values are displayed without assuming a currency because the dataset's currency unit has not been independently verified.
+
+## 11. Documentation
+
+Additional technical documentation is available in the `docs/` folder.
+
+| File | Description |
+|---|---|
+| `schema.md` | Initial dataset inspection and schema |
+| `data_cleaning.md` | Cleaning and preprocessing methodology |
+| `analysisbusiness.md` | Business analysis and findings |
+| `machine_learning.md` | Model development and evaluation |
 
 ## 12. How to Run the Project
 
-### Requirements
-
-Install the required dependencies:
+### Install dependencies
 
 ```bash
 pip install -r requirements.txt
 ```
 
-### Execution Order
+### Dataset preparation
 
-Open the project folder in VS Code or Jupyter Notebook.
+1. Obtain the original CSV dataset from Kaggle.
+2. Place it in the project root using the expected filename.
+3. Open the notebooks in Jupyter Notebook or VS Code.
 
-Execute the Part A notebooks in this order:
+### Recommended execution order
 
 1. `01inspection.ipynb`
 2. `02cleaning.ipynb`
 3. `03dataanalysis.ipynb`
+4. `05_business_analytics.ipynb`
+5. `Part B04_ml_pipeline.ipynb`
 
-Then execute:
+Run the notebooks from top to bottom.
 
-4. `Part B04_ml_pipeline.ipynb`
+The cleaning notebook generates the processed dataset used by subsequent analysis and modeling workflows.
 
-Run all cells in each notebook from top to bottom.
+### Power BI
 
-The cleaning notebook generates the cleaned dataset, which is used by the analysis and machine learning workflows.
+Open:
 
-### Dataset Availability
+`power_bi/Pakistan_Ecommerce_Business_Intelligence_Dashboard.pbix`
 
-The original and processed datasets are excluded from Git. Place the original dataset in the project root using the expected filename and run the cleaning notebook to regenerate the processed dataset.
+If opening the file on another computer, update the data-source paths in Power BI to point to the locally available dataset.
 
-## 13. Outputs
+## 13. Limitations and Considerations
 
-The project produces:
-
-- Cleaned dataset in CSV format.
-- Missing-values report.
-- Data analysis and visualizations.
-- SQL query results.
-- Trained Decision Tree pipeline.
-- Model evaluation metrics.
-- Confusion matrix and error analysis.
+1. The dataset covers July 2016 to August 2018.
+2. Historical results do not represent current market conditions.
+3. Currency is not independently verified.
+4. Recorded order value is not equivalent to net revenue or profit.
+5. Discount calculations contain data-quality inconsistencies.
+6. Some order statuses require additional business definitions.
+7. Multiple item-level records can belong to the same order.
+8. Model performance may change on newer transaction data.
+9. Observed associations do not establish causation.
 
 ## 14. Conclusion
 
-Part A examines the Pakistan E-Commerce Dataset through data inspection, cleaning, exploratory analysis, visualization, and SQL queries.
+This project demonstrates an end-to-end workflow for analyzing historical Pakistani e-commerce transactions.
 
-Part B extends the analysis by developing and evaluating machine learning models to predict e-commerce transaction status.
+It combines Python-based data processing, exploratory analysis, business analytics, SQL queries, machine-learning classification and an interactive Power BI dashboard.
 
-Among the three evaluated models, Decision Tree achieved the strongest cross-validation performance, with 80.29% final test accuracy and 89.65% ROC-AUC.
+The result is a unified analytics project that demonstrates data preparation, analytical problem-solving, predictive modeling and business intelligence reporting.
 
-Overall, the project demonstrates a reproducible workflow covering data preparation, analytical exploration, model development, evaluation, and model saving. Further validation is necessary before applying the model to real-world business decisions.
+The project also emphasizes data quality, transparent assumptions and the limitations of historical business data.
