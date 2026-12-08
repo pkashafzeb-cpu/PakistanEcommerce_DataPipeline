@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "PakistanEcommerce_BusinessIntelligence_Dashboard"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "b40faaeb-0e74-4cf9-b332-0e1b8391c911"
+  }
+}
