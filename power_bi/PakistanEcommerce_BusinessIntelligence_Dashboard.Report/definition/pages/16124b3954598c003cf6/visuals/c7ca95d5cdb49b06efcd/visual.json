@@ -1,0 +1,38 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "c7ca95d5cdb49b06efcd",
+  "position": {
+    "x": 558.304452882292,
+    "y": 66.805661028650334,
+    "z": 14000,
+    "height": 217.11839834311357,
+    "width": 868.47359337245427,
+    "tabOrder": 14000
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Historical Sales, Orders & Customer Performance | July 2016 – August 2018",
+                    "textStyle": {
+                      "fontFamily": "Georgia",
+                      "fontSize": "20pt"
+                    }
+                  }
+                ],
+                "horizontalTextAlignment": "center"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

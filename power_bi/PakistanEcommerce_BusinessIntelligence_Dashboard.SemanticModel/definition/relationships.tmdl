@@ -1,0 +1,34 @@
+relationship d870724d-0f8c-4686-8cd3-19ff236bf124
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Items.created_at
+	toColumn: LocalDateTable_4876d9da-a803-4366-b4b8-4def7aeba956.Date
+
+relationship b21a9734-1f1a-442a-b27a-5c6b7184ba73
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Items.'Working Date'
+	toColumn: LocalDateTable_4173edad-4eb9-4e5c-8fa1-992175560766.Date
+
+relationship dcd4f59a-0a0a-4e74-97de-21b5e4757985
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Items.'Customer Since'
+	toColumn: LocalDateTable_8e25328b-1b53-497c-900e-f2e6045a27b9.Date
+
+relationship f26001ae-cf01-4733-9b60-0a89050bddf5
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Orders.created_at
+	toColumn: LocalDateTable_3812458b-e27d-456d-a0b2-a3c68ba505ed.Date
+
+relationship c5bb1b5e-7399-446c-93b8-8352d00aae52
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Orders.'Working Date'
+	toColumn: LocalDateTable_17f3f026-e81c-4cf7-910f-572476f41d19.Date
+
+relationship 181da4b2-17f0-4501-b1a4-b9f4749769e1
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Orders.'Customer Since'
+	toColumn: LocalDateTable_38c9660a-35e9-436d-9e69-56de3d11cbd8.Date
+
+relationship 10367025-d406-94a6-979b-a5bd72db00c6
+	fromColumn: Items.increment_id
+	toColumn: Orders.increment_id
+

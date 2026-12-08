@@ -290,6 +290,17 @@ An interactive Power BI report was developed to present the business findings in
 - Power Query transformations.
 - Order-level and item-level data modeling.
 
+### Dashboard Preview
+
+#### Business Overview
+![Business Overview](business_overview.png)
+
+#### Order & Cancellation Analysis
+![Order Analysis](order_cancellation_analysis.png)
+
+#### Sales & Category Analysis
+![Sales Analysis](sales_category_analysis.png)
+
 **Dashboard file:**
 
 `power_bi/PakistanEcommerce_BusinessIntelligence_Dashboard.pbix`

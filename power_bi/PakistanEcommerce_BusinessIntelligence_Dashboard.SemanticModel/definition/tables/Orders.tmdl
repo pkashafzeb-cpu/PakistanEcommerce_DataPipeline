@@ -1,0 +1,217 @@
+table Orders
+	lineageTag: 21bea46a-2c24-4842-888d-ab6a1e4a703e
+
+	measure 'Total Orders' = DISTINCTCOUNT(Orders[increment_id])
+		formatString: 0
+		lineageTag: c9a1a8b8-4657-41ef-9392-f9aa9b52263a
+
+	measure 'Completed Orders' =
+			
+			CALCULATE(
+			    [Total Orders],
+			    Orders[status] = "complete"
+			)
+		formatString: 0
+		lineageTag: 32add82c-46cf-4084-ba51-c6e9f5707c7a
+
+	measure 'Canceled Orders' =
+			
+			CALCULATE(
+			    [Total Orders],
+			    Orders[status] = "canceled"
+			)
+		formatString: 0
+		lineageTag: b04fff2c-45af-40d2-a18d-953852174e8f
+
+	measure 'Completed Order Value' =
+			
+			CALCULATE(
+			    SUM(Orders[grand_total]),
+			    Orders[status] = "complete"
+			)
+		lineageTag: dcaf92d2-69d2-42bd-a6d2-6a634033b0f2
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Average Order Value' =
+			
+			DIVIDE(
+			    [Completed Order Value],
+			    [Completed Orders],
+			    0
+			)
+		lineageTag: 058a6e49-05b4-45b9-8770-665184e41a48
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Cancellation Rate' =
+			
+			DIVIDE(
+			    [Canceled Orders],
+			    [Total Orders],
+			    0
+			)
+		lineageTag: 9af5b275-a0f2-4646-b450-8fdbf151142a
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Completed Order Value by Category' =
+			
+			CALCULATE(
+			    SUM(Orders[grand_total]),
+			    Orders[status] = "complete",
+			    TREATAS(
+			        VALUES(Items[increment_id]),
+			        Orders[increment_id]
+			    )
+			)
+		lineageTag: 6df6b99e-ee49-4b7f-ad13-d57b7aaab8e7
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column created_at
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: b634d008-ce81-4513-a3ca-4dbce7e5f973
+		summarizeBy: none
+		sourceColumn: created_at
+
+		variation Variation
+			isDefault
+			relationship: f26001ae-cf01-4733-9b60-0a89050bddf5
+			defaultHierarchy: LocalDateTable_3812458b-e27d-456d-a0b2-a3c68ba505ed.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column status
+		dataType: string
+		lineageTag: 231eed3c-a3d3-42b0-b6d2-d4b57939dbab
+		summarizeBy: none
+		sourceColumn: status
+
+		annotation SummarizationSetBy = Automatic
+
+	column grand_total
+		dataType: double
+		lineageTag: 36a03284-57a7-41dc-98c2-87d5ad2d2c3b
+		summarizeBy: sum
+		sourceColumn: grand_total
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column increment_id
+		dataType: string
+		lineageTag: b01d0c68-986e-4f71-b0ba-e0ed2c45deae
+		summarizeBy: none
+		sourceColumn: increment_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column payment_method
+		dataType: string
+		lineageTag: 312728cb-9f7f-448e-9b52-1e4ad10494a2
+		summarizeBy: none
+		sourceColumn: payment_method
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Customer ID'
+		dataType: string
+		lineageTag: f1783c56-9237-486f-bdab-0ada56063baa
+		summarizeBy: none
+		sourceColumn: Customer ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Year
+		dataType: int64
+		formatString: 0
+		lineageTag: 3a378f6e-4a91-4b89-8b6a-09ff3c2120e7
+		summarizeBy: sum
+		sourceColumn: Year
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Working Date'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: bd1546de-c758-42b8-94ee-652ca395c293
+		summarizeBy: none
+		sourceColumn: Working Date
+
+		variation Variation
+			isDefault
+			relationship: c5bb1b5e-7399-446c-93b8-8352d00aae52
+			defaultHierarchy: LocalDateTable_17f3f026-e81c-4cf7-910f-572476f41d19.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Month
+		dataType: string
+		lineageTag: 65df79d9-3180-4e74-b318-4f9af6ba6830
+		summarizeBy: none
+		sourceColumn: Month
+
+		annotation SummarizationSetBy = Automatic
+
+	column M-Y
+		dataType: string
+		lineageTag: 9b1d7164-f9ce-45f6-9850-a29ecce0a1e1
+		summarizeBy: none
+		sourceColumn: M-Y
+
+		annotation SummarizationSetBy = Automatic
+
+	column FY
+		dataType: string
+		lineageTag: 7661b4bd-a77f-4ca4-8d97-ef4941ff1394
+		summarizeBy: none
+		sourceColumn: FY
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Customer Since'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 03906101-b2b1-4b98-9b29-5de89287cfe6
+		summarizeBy: none
+		sourceColumn: Customer Since
+
+		variation Variation
+			isDefault
+			relationship: 181da4b2-17f0-4501-b1a4-b9f4749769e1
+			defaultHierarchy: LocalDateTable_38c9660a-35e9-436d-9e69-56de3d11cbd8.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'BI Status'
+		dataType: string
+		lineageTag: d612dc8c-3326-4b5d-ae5d-f1500a323bab
+		summarizeBy: none
+		sourceColumn: BI Status
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Orders = m
+		mode: import
+		source =
+				let
+				    Source = Items,
+				    #"Removed Other Columns" = Table.SelectColumns(Source,{"created_at", "status", "grand_total", "increment_id", "payment_method", "Customer ID", "Year", "Working Date", "Month", "M-Y", "FY", "Customer Since", "BI Status"}),
+				    #"Added Custom" = Table.AddColumn(#"Removed Other Columns", "PaymentCheck", each Text.From([increment_id]) & " - " & Text.From([payment_method])),
+				    #"Filtered Rows" = Table.SelectRows(#"Added Custom", each [increment_id] <> null and [increment_id] <> ""),
+				    #"Removed Duplicates" = Table.Distinct(#"Filtered Rows", {"increment_id"}),
+				    #"Removed Columns" = Table.RemoveColumns(#"Removed Duplicates",{"PaymentCheck"})
+				in
+				    #"Removed Columns"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

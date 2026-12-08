@@ -1,0 +1,38 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "20ac84bb160a14c688a7",
+  "position": {
+    "x": 470.02554366586128,
+    "y": 97.822575077666556,
+    "z": 8000,
+    "height": 209.96064894718677,
+    "width": 811.21159820503976,
+    "tabOrder": 8000
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Order Status, Cancellation Patterns & Payment Method Analysis | 2016–2018",
+                    "textStyle": {
+                      "fontFamily": "Georgia",
+                      "fontSize": "20pt"
+                    }
+                  }
+                ],
+                "horizontalTextAlignment": "center"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

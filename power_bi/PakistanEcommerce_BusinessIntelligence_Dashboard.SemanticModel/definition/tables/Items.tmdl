@@ -1,0 +1,267 @@
+table Items
+	lineageTag: eee73e1b-3660-4a0a-b0e4-63503af39536
+
+	measure 'Total Item Value' =
+			
+			SUM(Items[Item Value])
+		lineageTag: 00a28f4c-e68a-425a-8145-7802308c5b06
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Total Quantity Sold' =
+			
+			SUM(Items[qty_ordered])
+		formatString: 0
+		lineageTag: 7482f3b0-63a7-48c6-9c37-13b09e71cd96
+
+	measure 'Completed Orders by Category' =
+			
+			CALCULATE(
+			    DISTINCTCOUNT(Orders[increment_id]),
+			    Orders[status] = "complete",
+			    TREATAS(
+			        VALUES(Items[increment_id]),
+			        Orders[increment_id]
+			    )
+			)
+		formatString: 0
+		lineageTag: 454e48ae-a4c6-4809-9bd8-17a9f3712493
+
+	measure 'Completed Item Value' =
+			
+			CALCULATE(
+			    SUM(Items[Item Value]),
+			    Orders[status] = "complete"
+			)
+		lineageTag: c85b1113-a928-4686-9ff5-b8e640382e66
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column item_id
+		dataType: string
+		lineageTag: 2e4b40f6-ce60-447c-be32-2cd50d240170
+		summarizeBy: none
+		sourceColumn: item_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column status
+		dataType: string
+		lineageTag: 30aff983-9a91-48a8-befc-61f54daa7c6b
+		summarizeBy: none
+		sourceColumn: status
+
+		annotation SummarizationSetBy = Automatic
+
+	column created_at
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 109c4260-77fe-4596-ae90-3ca1b2d6f76b
+		summarizeBy: none
+		sourceColumn: created_at
+
+		variation Variation
+			isDefault
+			relationship: d870724d-0f8c-4686-8cd3-19ff236bf124
+			defaultHierarchy: LocalDateTable_4876d9da-a803-4366-b4b8-4def7aeba956.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column sku
+		dataType: string
+		lineageTag: 358908a1-fec0-4b20-a716-2b086b576285
+		summarizeBy: none
+		sourceColumn: sku
+
+		annotation SummarizationSetBy = Automatic
+
+	column price
+		dataType: double
+		lineageTag: b470036d-5e33-41c8-a54c-76043fae8915
+		summarizeBy: sum
+		sourceColumn: price
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column qty_ordered
+		dataType: int64
+		formatString: 0
+		lineageTag: a5fd0dea-d616-4f50-8ff9-bf49236cff83
+		summarizeBy: sum
+		sourceColumn: qty_ordered
+
+		annotation SummarizationSetBy = Automatic
+
+	column grand_total
+		dataType: double
+		lineageTag: e9ab043c-b2ca-41f2-8637-1ba2c48b1542
+		summarizeBy: sum
+		sourceColumn: grand_total
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column increment_id
+		dataType: string
+		lineageTag: 727847d6-f070-45be-9328-4eae0339f99e
+		summarizeBy: none
+		sourceColumn: increment_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column category_name_1
+		dataType: string
+		lineageTag: 6723d366-9b63-47e2-9057-c7fcbfeeb700
+		summarizeBy: none
+		sourceColumn: category_name_1
+
+		annotation SummarizationSetBy = Automatic
+
+	column sales_commission_code
+		dataType: string
+		lineageTag: 20e0aa51-b606-40c9-ac86-63b662727e45
+		summarizeBy: none
+		sourceColumn: sales_commission_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column discount_amount
+		dataType: double
+		lineageTag: 7fd4ab92-6afc-4c31-be69-40e8f80c2fef
+		summarizeBy: sum
+		sourceColumn: discount_amount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column payment_method
+		dataType: string
+		lineageTag: dd233c83-d4fc-44cb-86f9-7f7d0ed33df3
+		summarizeBy: none
+		sourceColumn: payment_method
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Working Date'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 99b34e8f-a40e-4296-8ecc-402f812bf29b
+		summarizeBy: none
+		sourceColumn: Working Date
+
+		variation Variation
+			isDefault
+			relationship: b21a9734-1f1a-442a-b27a-5c6b7184ba73
+			defaultHierarchy: LocalDateTable_4173edad-4eb9-4e5c-8fa1-992175560766.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'BI Status'
+		dataType: string
+		lineageTag: 3902f681-fdbb-41b6-baf1-b4d4fc6d75b3
+		summarizeBy: none
+		sourceColumn: BI Status
+
+		annotation SummarizationSetBy = Automatic
+
+	column ' MV '
+		dataType: double
+		lineageTag: 7d59b4b1-d6fc-4a26-894e-48e300714802
+		summarizeBy: sum
+		sourceColumn: " MV "
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Year
+		dataType: int64
+		formatString: 0
+		lineageTag: 8fedc6a5-50af-4176-8201-58c4f0edf589
+		summarizeBy: sum
+		sourceColumn: Year
+
+		annotation SummarizationSetBy = Automatic
+
+	column Month
+		dataType: string
+		lineageTag: 73a026eb-ec9b-42f4-96a2-9b0ee982aa6a
+		summarizeBy: none
+		sourceColumn: Month
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Customer Since'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: f5a53878-2e7e-45e9-adce-140ec556fdaf
+		summarizeBy: none
+		sourceColumn: Customer Since
+
+		variation Variation
+			isDefault
+			relationship: dcd4f59a-0a0a-4e74-97de-21b5e4757985
+			defaultHierarchy: LocalDateTable_8e25328b-1b53-497c-900e-f2e6045a27b9.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column M-Y
+		dataType: string
+		lineageTag: 81569965-095a-4c51-972b-e1c234265b5f
+		summarizeBy: none
+		sourceColumn: M-Y
+
+		annotation SummarizationSetBy = Automatic
+
+	column FY
+		dataType: string
+		lineageTag: cf121256-c016-48ec-8598-cf074fd03920
+		summarizeBy: none
+		sourceColumn: FY
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Customer ID'
+		dataType: string
+		lineageTag: 30ab398a-8c5c-4134-8435-4ae343e1ba01
+		summarizeBy: none
+		sourceColumn: Customer ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Item Value'
+		dataType: double
+		lineageTag: 2154b56b-a5dd-4361-a61e-b3c90c2e1b8f
+		summarizeBy: sum
+		sourceColumn: Item Value
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition Items = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\Pc\OneDrive\Documents\atomcamp\Pakistan_Ecommerceproj\outputs\processed\pakistan_ecommerce_cleaned.csv"),[Delimiter=",", Columns=21, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"item_id", Int64.Type}, {"status", type text}, {"created_at", type datetime}, {"sku", type text}, {"price", type number}, {"qty_ordered", Int64.Type}, {"grand_total", type number}, {"increment_id", type text}, {"category_name_1", type text}, {"sales_commission_code", type text}, {"discount_amount", type number}, {"payment_method", type text}, {"Working Date", type date}, {"BI Status", type text}, {" MV ", type number}, {"Year", Int64.Type}, {"Month", type text}, {"Customer Since", type date}, {"M-Y", type text}, {"FY", type text}, {"Customer ID", type text}}),
+				    #"Removed Errors" = Table.RemoveRowsWithErrors(#"Changed Type", {"item_id", "status", "created_at", "sku", "price", "qty_ordered", "grand_total", "increment_id", "category_name_1", "sales_commission_code", "discount_amount", "payment_method", "Working Date", "BI Status", " MV ", "Year", "Month", "Customer Since", "M-Y", "FY", "Customer ID"}),
+				    #"Changed Type1" = Table.TransformColumnTypes(#"Removed Errors",{{"item_id", type text}}),
+				    #"Added Custom" = Table.AddColumn(#"Changed Type1", "Item Value", each [price] * [qty_ordered]),
+				    #"Changed Type2" = Table.TransformColumnTypes(#"Added Custom",{{"Item Value", type number}})
+				in
+				    #"Changed Type2"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
